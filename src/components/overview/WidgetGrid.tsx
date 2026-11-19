@@ -14,13 +14,15 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { Button, Card } from "@/components/ui";
 import {
   DASHBOARD_WIDGET_IDS,
   type DashboardWidgetId,
   type DashboardLayoutState,
 } from "@/lib/dashboard-layout";
 import styles from "./WidgetGrid.module.css";
-import { Responsive, WidthProvider, type Layout } from "react-grid-layout";
+import { type Layout } from "react-grid-layout";
+import { Responsive, WidthProvider } from "react-grid-layout/legacy";
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
 

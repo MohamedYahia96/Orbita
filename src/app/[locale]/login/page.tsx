@@ -20,7 +20,7 @@ export default function LoginPage() {
     void fetch("/api/auth/me", { cache: "no-store" })
       .then((res) => {
         if (res.ok) {
-          router.replace(`/${locale}/overview`);
+          router.replace('/overview');
         }
       })
       .catch(() => undefined);
@@ -44,7 +44,7 @@ export default function LoginPage() {
         throw new Error(payload?.error || t("loginFailed"));
       }
 
-      router.replace(`/${locale}/overview`);
+      router.replace('/overview');
     } catch (submitError: unknown) {
       setError(submitError instanceof Error ? submitError.message : t("loginFailed"));
     } finally {

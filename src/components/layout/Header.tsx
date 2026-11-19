@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { useTheme } from "next-themes";
 import {
   Menu,
@@ -19,11 +21,16 @@ import { FocusModeControl } from "@/components/focus/FocusModeControl";
 
 export default function Header() {
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations("Dashboard");
   const tSidebar = useTranslations("Sidebar");
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const getPageTitle = () => {
     const path = pathname?.split('/').pop() || "overview";
@@ -60,7 +67,7 @@ export default function Header() {
 
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
-    router.replace(`/${locale}/login`);
+    router.replace('/login');
   };
 
   return (
@@ -89,7 +96,7 @@ export default function Header() {
           <Button
             variant="ghost"
             size="sm"
-            icon={resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            icon={mounted && (resolvedTheme === "dark" || theme === "dark") ? <Sun size={18} /> : <Moon size={18} />}
             onClick={() => setTheme((resolvedTheme || theme) === "dark" ? "light" : "dark")}
             aria-label="Toggle theme"
           />

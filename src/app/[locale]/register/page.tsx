@@ -22,7 +22,7 @@ export default function RegisterPage() {
     void fetch("/api/auth/me", { cache: "no-store" })
       .then((res) => {
         if (res.ok) {
-          router.replace(`/${locale}/overview`);
+          router.replace('/overview');
         }
       })
       .catch(() => undefined);
@@ -52,7 +52,7 @@ export default function RegisterPage() {
         throw new Error(payload?.error || t("registerFailed"));
       }
 
-      router.replace(`/${locale}/overview`);
+      router.replace('/overview');
     } catch (submitError: unknown) {
       setError(submitError instanceof Error ? submitError.message : t("registerFailed"));
     } finally {
