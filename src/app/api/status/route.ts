@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 import { GOOGLE_DRIVE_READONLY_SCOPE, GOOGLE_GMAIL_READONLY_SCOPE, hasGoogleScope } from "@/services/fetchers/gmail";
 import { fetchSportsTodayMatches } from "@/services/fetchers/sports";
 
@@ -18,7 +18,7 @@ type FeedStatusItem = {
 
 export async function GET() {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
 
     const [feeds, token, pushCount] = await Promise.all([
       prisma.feed.findMany({

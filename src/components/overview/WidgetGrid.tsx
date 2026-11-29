@@ -14,13 +14,13 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { Button, Card } from "@/components/ui";
 import {
-  DASHBOARD_WIDGET_IDS,
   type DashboardWidgetId,
   type DashboardLayoutState,
 } from "@/lib/dashboard-layout";
 import styles from "./WidgetGrid.module.css";
-import { Responsive, WidthProvider, type Layout } from "react-grid-layout";
+import { Responsive, WidthProvider, type Layout } from "react-grid-layout/legacy";
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
 
@@ -230,12 +230,27 @@ export function WidgetGrid() {
   }, [refreshWidgetsData]);
 
   const handleLayoutChange = useCallback(
-    async (currentLayout: Layout[]) => {
-      if (!layoutState) return;
+    async (_currentLayout: Layout, allLayouts: Partial<Record<string, Layout>>) => {
+      // Only the desktop layout is stored. Smaller breakpoints are derived from it,
+      // so saving the current one would overwrite the desktop arrangement.
+      const desktopLayout = allLayouts.lg;
+      if (!layoutState || !desktopLayout) return;
+
+      const hasChanged = desktopLayout.some((next) => {
+        const previous = layoutState.layout.find((item) => item.i === next.i);
+        return (
+          !previous ||
+          previous.x !== next.x ||
+          previous.y !== next.y ||
+          previous.w !== next.w ||
+          previous.h !== next.h
+        );
+      });
+      if (!hasChanged) return;
 
       const newLayoutState: DashboardLayoutState = {
         ...layoutState,
-        layout: currentLayout.map((l) => ({
+        layout: desktopLayout.map((l) => ({
           i: l.i as DashboardWidgetId,
           x: l.x,
           y: l.y,

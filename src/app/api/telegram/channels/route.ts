@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 import {
   TELEGRAM_DEFAULT_FAVICON,
   resolveTelegramChannel,
@@ -17,7 +17,7 @@ type CreateTelegramChannelBody = {
 export const runtime = "nodejs";
 
 async function getUserId() {
-  const user = await getOrCreateDemoUser();
+  const user = await getCurrentUser();
   return user.id;
 }
 

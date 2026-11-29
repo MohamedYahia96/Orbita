@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 import {
   completeGoogleOAuthForUser,
   decodeAndValidateGoogleOAuthState,
@@ -94,7 +94,7 @@ export async function GET(req: Request) {
 
   try {
     const parsedState = decodeAndValidateGoogleOAuthState(state);
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
 
     if (parsedState.userId !== user.id) {
       throw new Error("OAuth state user mismatch. Please retry Gmail connection.");

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 
 type UpdateGmailFeedBody = {
   title?: string;
@@ -54,7 +54,7 @@ function stringifyMetadata(metadata: GmailFeedMetadata) {
 }
 
 async function getUserId() {
-  const user = await getOrCreateDemoUser();
+  const user = await getCurrentUser();
   return user.id;
 }
 

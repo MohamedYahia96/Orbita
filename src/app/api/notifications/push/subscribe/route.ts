@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import webpush from 'web-push';
-import { getFirstUser } from '@/lib/current-user';
+import { findCurrentUser } from '@/lib/current-user';
 
 const vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const vapidPrivateKey = process.env.VAPID_PRIVATE_KEY;
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
       );
     }
     
-    const user = await getFirstUser();
+    const user = await findCurrentUser();
     if (!user) return new NextResponse('Unauthorized', { status: 401 });
 
     await prisma.pushSubscription.upsert({

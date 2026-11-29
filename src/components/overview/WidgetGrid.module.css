@@ -111,6 +111,21 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  overflow-y: auto;
+}
+
+.widgetBody > * {
+  flex-shrink: 0;
+}
+
+/* react-grid-layout positions items from the left edge, so the grid itself
+   stays left-to-right and only the widget content follows the page direction. */
+.gridRoot {
+  direction: ltr;
+}
+
+:global([dir="rtl"]) .widgetShell {
+  direction: rtl;
 }
 
 .widgetDescription {

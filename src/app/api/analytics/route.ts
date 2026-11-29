@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 
 export const runtime = "nodejs";
 
@@ -19,7 +19,7 @@ function buildHourBuckets() {
 
 export async function GET(req: Request) {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     const { searchParams } = new URL(req.url);
     const daysParam = Number.parseInt(searchParams.get("days") || "7", 10);
     const days = Number.isFinite(daysParam) ? Math.min(Math.max(daysParam, 1), 90) : 7;

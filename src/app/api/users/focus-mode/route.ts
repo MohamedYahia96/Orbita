@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 import {
   createDefaultFocusModeSettings,
   mergeFocusModeSettings,
@@ -44,7 +44,7 @@ async function getWorkspaceMap(userId: string) {
 
 export async function GET() {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     const workspaceMap = await getWorkspaceMap(user.id);
     const settings = parseStoredFocusMode(user.focusModeSettings, workspaceMap.ids);
     const state = resolveFocusModeState(settings);
@@ -67,7 +67,7 @@ export async function GET() {
 
 export async function PATCH(req: Request) {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     const workspaceMap = await getWorkspaceMap(user.id);
     const current = parseStoredFocusMode(user.focusModeSettings, workspaceMap.ids);
     const patch = (await req.json()) as unknown;

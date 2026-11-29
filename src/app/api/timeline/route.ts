@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { findCurrentUser } from '@/lib/current-user';
 
 export async function GET() {
     try {
-        const user = await prisma.user.findFirst();
+        const user = await findCurrentUser();
         if (!user) return NextResponse.json({ success: true, timeline: [] });
 
         const items = await prisma.feedItem.findMany({

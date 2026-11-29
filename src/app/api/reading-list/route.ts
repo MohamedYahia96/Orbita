@@ -1,16 +1,9 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { getCurrentUser } from "@/lib/current-user";
 
 async function getUserId() {
-  let user = await prisma.user.findFirst();
-  if (!user) {
-    user = await prisma.user.create({
-      data: {
-        email: "demo@orbita.local",
-        name: "Demo User",
-      },
-    });
-  }
+  const user = await getCurrentUser();
   return user.id;
 }
 

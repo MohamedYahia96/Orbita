@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 
 type AlertRuleBody = {
   name?: string;
@@ -27,7 +27,7 @@ function validateConditions(keyword: string | null, sender: string | null, feedI
 
 export async function GET() {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
 
     const rules = await prisma.alertRule.findMany({
       where: { userId: user.id },
@@ -58,7 +58,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     const body = (await req.json()) as AlertRuleBody;
 
     const name = normalizeText(body.name);

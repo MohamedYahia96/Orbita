@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import {
   Menu,
@@ -24,6 +25,13 @@ export default function Header() {
   const router = useRouter();
   const t = useTranslations("Dashboard");
   const tSidebar = useTranslations("Sidebar");
+  // The theme is only known in the browser; render the server's icon until hydration is done.
+  const isMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+  const showSunIcon = !isMounted || resolvedTheme === "dark";
 
   const getPageTitle = () => {
     const path = pathname?.split('/').pop() || "overview";
@@ -89,7 +97,7 @@ export default function Header() {
           <Button
             variant="ghost"
             size="sm"
-            icon={resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            icon={showSunIcon ? <Sun size={18} /> : <Moon size={18} />}
             onClick={() => setTheme((resolvedTheme || theme) === "dark" ? "light" : "dark")}
             aria-label="Toggle theme"
           />

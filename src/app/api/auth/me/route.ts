@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { getCurrentSessionUser } from "@/lib/auth";
+import { findCurrentUser } from "@/lib/current-user";
 
 export const runtime = "nodejs";
 
 export async function GET() {
-  const user = await getCurrentSessionUser();
+  const user = await findCurrentUser();
 
   if (!user) {
     return NextResponse.json({ user: null }, { status: 401 });

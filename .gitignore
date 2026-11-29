@@ -45,3 +45,6 @@ next-env.d.ts
 # databases
 *.db
 *.db-journal
+
+# local runtime config (holds the Google OAuth client secret)
+/.data/
