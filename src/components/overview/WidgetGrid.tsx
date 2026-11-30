@@ -232,7 +232,7 @@ export function WidgetGrid() {
   }, [refreshWidgetsData]);
 
   const handleLayoutChange = useCallback(
-    async (currentLayout: Layout[]) => {
+    async (currentLayout: Layout) => {
       if (!layoutState) return;
 
       const newLayoutState: DashboardLayoutState = {

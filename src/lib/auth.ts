@@ -35,7 +35,18 @@ function toPublicUser(user: {
   dashboardLayout: string | null;
   focusModeSettings: string | null;
 }) {
-  return user;
+  // Pick fields explicitly so extra columns (e.g. passwordHash) never leak into API responses.
+  return {
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    avatar: user.avatar,
+    theme: user.theme,
+    locale: user.locale,
+    plan: user.plan,
+    dashboardLayout: user.dashboardLayout,
+    focusModeSettings: user.focusModeSettings,
+  };
 }
 
 export async function getUserFromSessionToken(token: string | null | undefined) {

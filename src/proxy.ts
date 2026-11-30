@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
-import { routing } from "./src/i18n/routing";
-import { verifySessionToken, AUTH_COOKIE_NAME } from "./src/lib/session";
+import { routing } from "./i18n/routing";
+import { verifySessionToken, AUTH_COOKIE_NAME } from "./lib/session";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -38,7 +38,7 @@ async function hasValidSession(request: NextRequest) {
   return Boolean(await verifySessionToken(token));
 }
 
-export default async function middleware(request: NextRequest) {
+export default async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   if (isPublicAsset(pathname) || pathname.startsWith("/api/health")) {
@@ -54,6 +54,11 @@ export default async function middleware(request: NextRequest) {
       loginUrl.searchParams.set("next", pathname);
       return NextResponse.redirect(loginUrl);
     }
+  }
+
+  // API routes are not localized; only pages go through next-intl.
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.next();
   }
 
   return intlMiddleware(request);
