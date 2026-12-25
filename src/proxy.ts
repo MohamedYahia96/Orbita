@@ -1,6 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
+import { isAuthDisabled } from "./lib/auth-mode";
 import { verifySessionToken, AUTH_COOKIE_NAME } from "./lib/session";
 
 const intlMiddleware = createMiddleware(routing);
@@ -45,7 +46,10 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  if (isProtectedPage(pathname) || (pathname.startsWith("/api/") && !isPublicApi(pathname))) {
+  const needsSession =
+    isProtectedPage(pathname) || (pathname.startsWith("/api/") && !isPublicApi(pathname));
+
+  if (!isAuthDisabled && needsSession) {
     const authenticated = await hasValidSession(request);
 
     if (!authenticated) {

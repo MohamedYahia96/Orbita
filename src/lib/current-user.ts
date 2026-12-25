@@ -5,15 +5,7 @@ import {
   publicUserSelect,
   type AuthenticatedUser,
 } from "@/lib/auth";
-
-/**
- * Login is switched off while the product is still being shaped: in development
- * every request acts as the local owner account.
- * Production builds always require a session. Set ORBITA_REQUIRE_AUTH=true to
- * get the same behaviour in development.
- */
-export const isAuthDisabled =
-  process.env.NODE_ENV !== "production" && process.env.ORBITA_REQUIRE_AUTH !== "true";
+import { isAuthDisabled } from "@/lib/auth-mode";
 
 async function getLocalOwner(): Promise<AuthenticatedUser> {
   const findOwner = () =>
