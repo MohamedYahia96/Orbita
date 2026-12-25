@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import {
   Menu,
@@ -21,16 +20,18 @@ import { FocusModeControl } from "@/components/focus/FocusModeControl";
 
 export default function Header() {
   const { theme, resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations("Dashboard");
   const tSidebar = useTranslations("Sidebar");
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // The theme is only known in the browser; render the server's icon until hydration is done.
+  const isMounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+  const showSunIcon = !isMounted || resolvedTheme === "dark";
 
   const getPageTitle = () => {
     const path = pathname?.split('/').pop() || "overview";
@@ -96,7 +97,7 @@ export default function Header() {
           <Button
             variant="ghost"
             size="sm"
-            icon={mounted && (resolvedTheme === "dark" || theme === "dark") ? <Sun size={18} /> : <Moon size={18} />}
+            icon={showSunIcon ? <Sun size={18} /> : <Moon size={18} />}
             onClick={() => setTheme((resolvedTheme || theme) === "dark" ? "light" : "dark")}
             aria-label="Toggle theme"
           />

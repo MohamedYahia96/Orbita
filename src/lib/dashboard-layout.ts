@@ -32,14 +32,14 @@ export type DashboardLayoutState = {
 const GRID_COLUMNS = 12;
 
 const DEFAULT_LAYOUT_ITEMS: DashboardLayoutItem[] = [
-  { i: "activity", x: 0, y: 0, w: 8, h: 7, minW: 4, minH: 4 },
-  { i: "notifications", x: 8, y: 0, w: 4, h: 4, minW: 3, minH: 3 },
-  { i: "sports", x: 8, y: 4, w: 4, h: 4, minW: 3, minH: 3 },
-  { i: "email", x: 0, y: 7, w: 4, h: 3, minW: 3, minH: 2 },
-  { i: "git", x: 4, y: 7, w: 4, h: 3, minW: 3, minH: 2 },
-  { i: "digest", x: 8, y: 8, w: 4, h: 3, minW: 3, minH: 2 },
-  { i: "saved", x: 0, y: 10, w: 6, h: 3, minW: 3, minH: 2 },
-  { i: "quickLinks", x: 6, y: 10, w: 6, h: 3, minW: 3, minH: 2 },
+  { i: "activity", x: 0, y: 0, w: 8, h: 8, minW: 4, minH: 4 },
+  { i: "notifications", x: 8, y: 0, w: 4, h: 8, minW: 3, minH: 3 },
+  { i: "email", x: 0, y: 8, w: 4, h: 5, minW: 3, minH: 2 },
+  { i: "git", x: 4, y: 8, w: 4, h: 5, minW: 3, minH: 2 },
+  { i: "digest", x: 8, y: 8, w: 4, h: 5, minW: 3, minH: 2 },
+  { i: "sports", x: 0, y: 13, w: 4, h: 5, minW: 3, minH: 3 },
+  { i: "saved", x: 4, y: 13, w: 4, h: 5, minW: 3, minH: 2 },
+  { i: "quickLinks", x: 8, y: 13, w: 4, h: 5, minW: 3, minH: 2 },
 ];
 
 const DEFAULT_LAYOUT_MAP = new Map(

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 
 type AlertRuleBody = {
   name?: string;
@@ -27,7 +27,7 @@ function validateConditions(keyword: string | null, sender: string | null, feedI
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     const { id } = await params;
     const body = (await req.json()) as AlertRuleBody;
 
@@ -119,7 +119,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     const { id } = await params;
 
     const result = await prisma.alertRule.deleteMany({

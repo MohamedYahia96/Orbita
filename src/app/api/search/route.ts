@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { findCurrentUser } from '@/lib/current-user';
 
 export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
@@ -8,7 +9,7 @@ export async function GET(req: Request) {
     if (!q || q.length < 2) return NextResponse.json({ success: true, items: [] });
     
     try {
-        const user = await prisma.user.findFirst();
+        const user = await findCurrentUser();
         if (!user) return new NextResponse('Unauthorized', { status: 401 });
 
         const items = await prisma.feedItem.findMany({

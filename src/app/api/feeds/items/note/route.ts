@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
-import { getFirstUser } from '@/lib/current-user';
+import { findCurrentUser } from '@/lib/current-user';
 
 export async function PATCH(req: Request) {
     try {
-        const user = await getFirstUser();
+        const user = await findCurrentUser();
         if (!user) return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
 
         const { itemId, note } = await req.json();

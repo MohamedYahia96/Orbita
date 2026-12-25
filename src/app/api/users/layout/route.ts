@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 import {
   createDefaultDashboardLayout,
   sanitizeDashboardLayout,
@@ -23,7 +23,7 @@ function resolveLayoutFromStorage(storedLayout: string | null) {
 
 export async function GET() {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     const layout = resolveLayoutFromStorage(user.dashboardLayout);
 
     return NextResponse.json(layout);
@@ -35,7 +35,7 @@ export async function GET() {
 
 export async function PATCH(req: Request) {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     const body = (await req.json()) as unknown;
     const nextLayout = sanitizeDashboardLayout(body);
 

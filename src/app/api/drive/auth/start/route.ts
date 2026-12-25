@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 import { buildGoogleAuthUrl, GOOGLE_OAUTH_MISSING_ENV_ERROR } from "@/services/fetchers/gmail";
 
 export const runtime = "nodejs";
 
 export async function GET() {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     const authUrl = buildGoogleAuthUrl(user.id);
 
     return NextResponse.json({ authUrl });

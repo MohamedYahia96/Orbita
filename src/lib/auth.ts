@@ -24,6 +24,18 @@ export type AuthenticatedUser = {
   focusModeSettings: string | null;
 };
 
+export const publicUserSelect = {
+  id: true,
+  email: true,
+  name: true,
+  avatar: true,
+  theme: true,
+  locale: true,
+  plan: true,
+  dashboardLayout: true,
+  focusModeSettings: true,
+} as const;
+
 function toPublicUser(user: {
   id: string;
   email: string;
@@ -50,17 +62,7 @@ export async function getUserFromSessionToken(token: string | null | undefined) 
 
   const user = await prisma.user.findUnique({
     where: { id: payload.sub },
-    select: {
-      id: true,
-      email: true,
-      name: true,
-      avatar: true,
-      theme: true,
-      locale: true,
-      plan: true,
-      dashboardLayout: true,
-      focusModeSettings: true,
-    },
+    select: publicUserSelect,
   });
 
   return user ? toPublicUser(user) : null;

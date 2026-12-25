@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { getOrCreateDemoUser } from "@/lib/current-user";
+import { getCurrentUser } from "@/lib/current-user";
 
 type UpdatePreferencesBody = {
   locale?: string;
@@ -14,7 +14,7 @@ export const runtime = "nodejs";
 
 export async function GET() {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
 
     return NextResponse.json({
       locale: user.locale,
@@ -28,7 +28,7 @@ export async function GET() {
 
 export async function PATCH(req: Request) {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     const body = (await req.json()) as UpdatePreferencesBody;
 
     const nextLocale = typeof body.locale === "string" ? body.locale.trim().toLowerCase() : undefined;

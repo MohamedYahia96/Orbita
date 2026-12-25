@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
-import { getOrCreateDemoUser } from '@/lib/current-user';
+import { getCurrentUser } from '@/lib/current-user';
 import {
   resolveFocusModeState,
   sanitizeFocusModeSettings,
@@ -8,7 +8,7 @@ import {
 
 export async function GET() {
   try {
-    const user = await getOrCreateDemoUser();
+    const user = await getCurrentUser();
     let focusSettingsRaw: unknown = null;
     if (user.focusModeSettings) {
       try {
@@ -60,7 +60,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
     try {
-  const user = await getOrCreateDemoUser();
+  const user = await getCurrentUser();
 
         const payload = await req.json();
         const { action, id } = payload;
